@@ -524,7 +524,7 @@ button:disabled {
 
 .style-card {
   position: relative;
-  min-height: 202px;
+  min-height: 258px;
   padding: 24px;
   border: 1px solid #e8edf3;
   border-radius: 19px;
@@ -566,8 +566,8 @@ button:disabled {
 }
 
 .style-card h3 {
-  margin: 19px 0 6px;
-  font-size: 18px;
+  margin: 8px 0 7px;
+  font-size: 20px;
   letter-spacing: -0.04em;
 }
 
@@ -577,6 +577,48 @@ button:disabled {
   color: #64748b;
   font-size: 13px;
   line-height: 1.6;
+}
+
+.style-card .style-card__category {
+  margin: 15px 0 0;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 780;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.style-card__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.style-card__keywords li {
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.style-card__keywords--purple li {
+  background: #f1eafe;
+  color: #6d28d9;
+}
+
+.style-card__keywords--blue li {
+  background: #e0f5ff;
+  color: #0369a1;
+}
+
+.style-card__keywords--lime li {
+  background: #f0f9dc;
+  color: #496d14;
 }
 
 .closing-cta {
@@ -937,16 +979,21 @@ button:disabled {
 }
 
 .result-page {
-  display: grid;
   flex: 1;
-  place-items: center;
-  padding: 25px 24px 40px;
+  padding: 26px 24px 44px;
+}
+
+.result-layout {
+  display: grid;
+  width: min(100%, 980px);
+  gap: 30px;
+  margin: 0 auto;
 }
 
 .result-card {
   position: relative;
-  width: min(100%, 730px);
-  padding: 42px 48px 35px;
+  width: 100%;
+  padding: 38px 44px 31px;
   overflow: hidden;
   border: 1px solid #e7ebf1;
   border-radius: 25px;
@@ -1013,10 +1060,10 @@ button:disabled {
 }
 
 .result-summary {
-  max-width: 560px;
+  max-width: 680px;
   margin: 15px 0 26px;
   color: #64748b;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.75;
 }
 
@@ -1137,21 +1184,298 @@ button:disabled {
 }
 
 .result-disclaimer {
-  margin: 14px 0 0;
+  max-width: 780px;
+  margin: 16px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.result-section-heading {
+  max-width: 700px;
+  margin-bottom: 17px;
+}
+
+.result-section-heading .eyebrow {
+  margin-bottom: 9px;
+}
+
+.result-section-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 740;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+}
+
+.result-section-heading > p:last-child {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.profile-grid,
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.profile-grid--single,
+.challenge-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.profile-card,
+.challenge-card {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid #e6eaf0;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 12px 35px rgb(15 23 42 / 4%);
+}
+
+.profile-card--purple,
+.challenge-card--purple {
+  --profile-accent: #7c3aed;
+  --profile-soft: #f5f0ff;
+  --profile-border: #e7defe;
+}
+
+.profile-card--blue,
+.challenge-card--blue {
+  --profile-accent: #0284c7;
+  --profile-soft: #effaff;
+  --profile-border: #cceeff;
+}
+
+.profile-card--lime,
+.challenge-card--lime {
+  --profile-accent: #557d15;
+  --profile-soft: #f5f9e9;
+  --profile-border: #e1efc0;
+}
+
+.profile-card__header,
+.challenge-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-card__icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 13px;
+}
+
+.profile-card__icon--purple {
+  background: #f1eafe;
+  color: #7c3aed;
+}
+
+.profile-card__icon--blue {
+  background: #e0f5ff;
+  color: #0284c7;
+}
+
+.profile-card__icon--lime {
+  background: #f0f9dc;
+  color: #557d15;
+}
+
+.profile-card__category {
+  color: var(--profile-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.profile-card > h3 {
+  margin: 18px 0 9px;
+  color: var(--navy);
+  font-size: clamp(22px, 2.4vw, 27px);
+  font-weight: 740;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+
+.profile-card__description {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.profile-card__section {
+  margin-top: 21px;
+}
+
+.profile-card__section h4 {
+  margin: 0 0 11px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.profile-list,
+.recommendation-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-list li,
+.recommendation-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.profile-list svg {
+  flex: 0 0 15px;
+  margin-top: 1px;
+  color: var(--profile-accent);
+}
+
+.recommendation-list__number {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--profile-soft);
+  color: var(--profile-accent);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.profile-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 21px;
+  padding: 13px;
+  border: 1px solid var(--profile-border);
+  border-radius: 13px;
+  background: var(--profile-soft);
+  color: var(--profile-accent);
+}
+
+.profile-tip svg {
+  flex: 0 0 17px;
+  margin-top: 1px;
+}
+
+.profile-tip p {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.profile-tip strong {
+  font-size: 11px;
+}
+
+.profile-tip span {
+  color: #475569;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.challenge-card {
+  padding: 21px;
+}
+
+.challenge-card__header {
+  margin-bottom: 17px;
+}
+
+.challenge-card__header h3 {
+  margin: 4px 0 0;
+  color: var(--navy);
+  font-size: 18px;
+  letter-spacing: -0.035em;
+}
+
+.challenge-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.challenge-steps li {
+  display: grid;
+  grid-template-columns: 70px 1fr 22px;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 1px solid #edf0f5;
+  border-radius: 11px;
+  background: #fcfdff;
+}
+
+.challenge-steps__time {
+  color: var(--profile-accent);
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.challenge-steps__title {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.4;
+}
+
+.challenge-steps__number {
   color: #94a3b8;
   font-size: 10px;
-  line-height: 1.55;
+  font-weight: 750;
+  text-align: right;
 }
 
 .result-actions {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 20px;
-  margin-top: 21px;
+  padding: 20px 2px 0;
+  border-top: 1px solid var(--line);
 }
 
 .result-actions .button {
   min-height: 45px;
+}
+
+.result-actions__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.result-actions__note svg {
+  color: var(--purple);
 }
 
 @media (max-width: 800px) {
@@ -1275,15 +1599,11 @@ button:disabled {
   }
 
   .style-card {
-    display: grid;
+    display: flex;
     min-height: auto;
-    grid-template-columns: 46px 1fr;
-    column-gap: 13px;
+    align-items: flex-start;
+    flex-direction: column;
     padding: 17px;
-  }
-
-  .style-card__icon {
-    grid-row: span 2;
   }
 
   .style-card__number {
@@ -1297,8 +1617,11 @@ button:disabled {
   }
 
   .style-card p {
-    padding-right: 32px;
     font-size: 12px;
+  }
+
+  .style-card__keywords {
+    margin-top: 12px;
   }
 
   .closing-cta {
@@ -1395,6 +1718,34 @@ button:disabled {
   .result-card {
     padding: 30px 21px 25px;
     border-radius: 19px;
+  }
+
+  .result-layout {
+    gap: 23px;
+  }
+
+  .profile-grid,
+  .challenge-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .profile-card {
+    padding: 20px;
+    border-radius: 17px;
+  }
+
+  .profile-card__section {
+    margin-top: 18px;
+  }
+
+  .challenge-card {
+    padding: 17px;
+  }
+
+  .result-actions {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .result-card__decor {

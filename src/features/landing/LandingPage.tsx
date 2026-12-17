@@ -16,19 +16,28 @@ interface LandingPageProps {
 const styles = [
   {
     name: "Visual",
-    detail: "Melihat pola, bentuk, dan gambaran besar.",
+    title: "Lihat dan hubungkan.",
+    detail:
+      "Kamu suka memahami materi melalui gambar, warna, diagram, dan peta konsep.",
+    keywords: ["Gambar", "Pola", "Warna"],
     icon: Eye,
     tone: "purple",
   },
   {
     name: "Auditori",
-    detail: "Mendengar, berdiskusi, dan menjelaskan.",
+    title: "Dengar dan diskusikan.",
+    detail:
+      "Kamu suka memahami materi melalui penjelasan, percakapan, dan berbagi ide.",
+    keywords: ["Suara", "Diskusi", "Cerita"],
     icon: Ear,
     tone: "blue",
   },
   {
     name: "Kinestetik",
-    detail: "Mencoba langsung dan belajar sambil bergerak.",
+    title: "Coba dan praktikkan.",
+    detail:
+      "Kamu suka memahami materi melalui aktivitas, latihan, dan pengalaman langsung.",
+    keywords: ["Praktik", "Aktivitas", "Eksperimen"],
     icon: Hand,
     tone: "lime",
   },
@@ -83,14 +92,18 @@ export default function LandingPage({ onStart }: LandingPageProps) {
 
       <section className="styles-section content-wrap" id="gaya-belajar">
         <div className="styles-grid">
-          {styles.map(({ name, detail, icon: Icon, tone }, index) => (
+          {styles.map(({ name, title, detail, keywords, icon: Icon, tone }, index) => (
             <article className="style-card" key={name}>
               <div className={`style-card__icon style-card__icon--${tone}`}>
                 <Icon size={22} strokeWidth={2.1} />
               </div>
               <span className="style-card__number">0{index + 1}</span>
-              <h3>{name}</h3>
+              <p className="style-card__category">{name}</p>
+              <h3>{title}</h3>
               <p>{detail}</p>
+              <ul className={`style-card__keywords style-card__keywords--${tone}`}>
+                {keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}
+              </ul>
             </article>
           ))}
         </div>
